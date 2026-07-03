@@ -236,3 +236,143 @@ h1, h2, h3 {
   border-radius: 3px;
   display: inline-block;
 }
+
+.cronograma-grid-wrap {
+  overflow-x: auto;
+  margin-bottom: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.cronograma-grid {
+  display: grid;
+  font-size: 13px;
+  min-width: 900px;
+}
+
+.cg-head {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  background: #fafafa;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+}
+
+.cg-cell {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+}
+
+.cg-cell.cg-banner {
+  font-weight: 600;
+}
+
+.cg-toggle {
+  display: inline-block;
+  width: 14px;
+  flex-shrink: 0;
+}
+
+.cg-cell input[type="text"],
+.cg-cell input:not([type]),
+.cg-cell input[type="date"],
+.cg-cell select {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 5px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  color: inherit;
+}
+
+.cg-cell input:hover,
+.cg-cell select:hover {
+  border-color: var(--border);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.cg-cell input:focus,
+.cg-cell select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+}
+
+.cg-cell span.estado-pendiente,
+.cg-cell span.estado-en-curso,
+.cg-cell span.estado-retrasado,
+.cg-cell span.estado-completado {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cg-timeline {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  background: #edeef1;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cg-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #d6d6da;
+}
+
+.cg-today {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1.5px;
+  background: var(--estado-retrasado);
+  z-index: 2;
+}
+
+.cg-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 6px;
+}
+
+.mini-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mini-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.mini-btn-danger:hover {
+  border-color: var(--estado-retrasado);
+  color: var(--estado-retrasado);
+}

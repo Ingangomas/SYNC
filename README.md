@@ -3,14 +3,16 @@
 App web para gestionar cronogramas de obra tipo Gantt (jerarquia Zona > Grupo > Partida),
 con edicion en vivo entre varios usuarios, login con Google, y registro de quien cambio que y cuando.
 
-Stack: Next.js 16 (App Router) + Supabase (Postgres + Auth + Realtime) + Frappe Gantt 1.2.2. Despliegue en Vercel.
+Stack: Next.js 16 (App Router) + Supabase (Postgres + Auth + Realtime). La linea de tiempo se dibuja como una barra dentro de cada fila de la tabla (no una libreria de Gantt aparte), para que siempre quede pegada a sus datos igual que en el Excel original. Despliegue en Vercel.
 
 ## 1) Crear el proyecto en Supabase
 
 1. Entra a https://supabase.com/dashboard y crea un proyecto nuevo (elige una region cercana, por ejemplo la mas cercana a Republica Dominicana).
-2. Ve a **SQL Editor > New query**, pega el contenido completo de `supabase/migrations/0001_init.sql` y ejecutalo (Run).
-3. Abre otra query nueva, pega `supabase/migrations/0002_seed_catalina6.sql` y ejecutalo. Esto crea el proyecto "Catalina #6" con sus 190 partidas ya calendarizadas.
-4. En la misma SQL Editor, agrega a las 2-3 personas que van a usar el sistema (reemplaza los correos):
+2. Ve a **SQL Editor > New query** y ejecuta, en este orden, cada uno de estos archivos completos (uno por uno, con Run):
+   - `supabase/migrations/0001_init.sql` — crea las tablas, la vista con rollup y la auditoria.
+   - `supabase/migrations/0002_seed_catalina6.sql` — crea el proyecto "Catalina #6" con sus 190 partidas ya calendarizadas (a 0% de avance).
+   - `supabase/migrations/0003_progreso_real.sql` — actualiza el % Avance de las 28 partidas que ya estaban marcadas con progreso real en el Excel (demoliciones ya arrancadas, etc.). Sin este paso todo aparece en 0%.
+3. En la misma SQL Editor, agrega a las 2-3 personas que van a usar el sistema (reemplaza los correos):
    ```sql
    insert into allowed_users (email, nombre) values
      ('ingangomas@gmail.com', 'Ing. Angomas'),
